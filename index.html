@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ninja Koşusu 1990</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-container">
+
+    <div class="score-container">
+        <div id="score-board">
+            Skor: <span id="score">0</span>
+        </div>
+        <div id="highscore-board">
+            En İyi: <span id="highscore">0</span>
+        </div>
+    </div>
+
+    <div id="game-area">
+        <div id="rain-container"></div>
+
+        <div id="story-screen">
+            <h1>NINJA KOŞUSU 1990</h1>
+            <p>Yıl 1990...</p>
+            <p>Sen, gizli bir deneyden kaçan son gölge ninjasın.</p>
+            <p>Hükümetin savaş uçakları, ölümcül droneları ve ateş tuzakları seni yok etmek için gönderildi.</p>
+            <p>Hayatta kalmak için koşmalı, zıplamalı ve shurikenlerden eğilerek kaçmalısın.</p>
+            <button id="continue-btn">DEVAM ET</button>
+        </div>
+
+        <div id="start-screen">
+            <h2>NINJA KOŞUSU 1990</h2>
+            
+            <div class="pc-controls-info">
+                <p>W = ZIPLA</p>
+                <p>S = EĞİL</p>
+            </div>
+
+            <div class="mobile-info">
+                <p>Sağ Buton = ZIPLA</p>
+                <p>Sol Buton = EĞİL</p>
+            </div>
+
+            <button id="start-btn">OYUNA BAŞLA</button>
+        </div>
+
+        <div id="ninja"></div>
+
+        <div id="obstacle"></div>
+
+        <div id="top-obstacle">
+            <div id="shuriken"></div>
+        </div>
+
+        <div id="ground"></div>
+    </div>
+
+    <div class="mobile-controls">
+        <button id="crouch-btn">EĞİL</button>
+        <button id="jump-btn">ZIPLA</button>
+    </div>
+
+    <div class="controls">
+        <p class="hint">W = Zıpla | S = Eğil</p>
+        <button id="fullscreen-btn">🖥️ Tam Ekran</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

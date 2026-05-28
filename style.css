@@ -1,0 +1,363 @@
+/* =========================================
+   RESET
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050816;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+/* =========================================
+   GAME CONTAINER
+========================================= */
+.game-container {
+    width: 95%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* =========================================
+   SCORE
+========================================= */
+.score-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+#score-board, #highscore-board {
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 10px black;
+}
+
+#score-board { color: #ffcc00; }
+#highscore-board { color: #00ff88; }
+
+/* =========================================
+   GAME AREA
+========================================= */
+#game-area {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid white;
+    border-radius: 14px;
+    background-image: url("img/arkaplan.jpg");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 0 30px rgba(0,0,0,.8);
+}
+
+/* =========================================
+   YAĞMUR
+========================================= */
+#rain-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.rain-drop {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: rgba(255,255,255,.5);
+    top: -20px;
+    animation: rain linear infinite;
+}
+
+@keyframes rain {
+    from { transform: translateY(-50px); }
+    to { transform: translateY(900px); }
+}
+
+/* =========================================
+   STORY
+========================================= */
+#story-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(10,20,40,.95));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+}
+
+#story-screen h1 {
+    font-size: 4rem;
+    margin-bottom: 25px;
+    color: #ff2d55;
+    text-shadow: 0 0 20px red;
+}
+
+#story-screen p {
+    max-width: 750px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    color: #dbeafe;
+}
+
+#continue-btn {
+    margin-top: 25px;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    background: #ff2d55;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#continue-btn:hover { transform: scale(1.05); }
+
+/* =========================================
+   START SCREEN
+========================================= */
+#start-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 90;
+    background: rgba(0,0,0,.85);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#start-screen h2 {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+    color: #00d4ff;
+    text-shadow: 0 0 15px cyan;
+}
+
+#start-screen p {
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+}
+
+#start-btn {
+    margin-top: 20px;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    background: #00ff88;
+    color: black;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =========================================
+   NINJA
+========================================= */
+#ninja {
+    position: absolute;
+    width: 19%;
+    height: 48%;
+    left: 8%;
+    bottom: 12%;
+    background-image: url("img/ninja.gif");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    z-index: 20;
+    transition: transform 0.1s ease;
+}
+
+/* EĞİLME DURUMU */
+.crouch {
+    transform: scaleY(.55);
+    transform-origin: bottom;
+}
+
+/* ZIPLAMA DURUMU */
+.jump-anim {
+    animation: jump .65s cubic-bezier(.2, 1, .4, 1);
+}
+
+@keyframes jump {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-170%); }
+    100% { transform: translateY(0); }
+}
+
+/* =========================================
+   ATEŞ (ALT ENGEL)
+========================================= */
+#obstacle {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    bottom: 12%;
+    left: 100%;
+    background-image: url("img/ates.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: none;
+    z-index: 10;
+}
+
+.obstacle-moving {
+    animation: moveObstacle linear infinite;
+}
+
+@keyframes moveObstacle {
+    from { left: 100%; }
+    to { left: -20%; }
+}
+
+/* =========================================
+   UÇAK / DRONE (ÜST ENGEL)
+========================================= */
+#top-obstacle {
+    position: absolute;
+    width: 16%;
+    height: 14%;
+    left: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: none;
+    z-index: 16;
+}
+
+.top-obstacle-moving {
+    animation: moveTop linear infinite;
+}
+
+@keyframes moveTop {
+    from { left: 100%; }
+    to { left: -25%; }
+}
+
+/* =========================================
+   SHURIKEN
+========================================= */
+#shuriken {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    top: 130%;
+    left: -60px;
+    background-image: url("img/shuriken.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: spinShuriken 0.2s linear infinite;
+    display: none;
+}
+
+@keyframes spinShuriken {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* =========================================
+   GROUND
+========================================= */
+#ground {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 12%;
+    background: repeating-linear-gradient(-45deg, #3b2f2f, #3b2f2f 40px, #2a2020 40px, #2a2020 80px);
+    border-top: 5px solid #00ff88;
+    z-index: 5;
+}
+
+.ground-moving {
+    animation: moveGround 1s linear infinite;
+}
+
+@keyframes moveGround {
+    from { transform: translateX(0); }
+    to { transform: translateX(-120px); }
+}
+
+/* =========================================
+   CONTROLS (PC)
+========================================= */
+.controls {
+    width: 100%;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hint { color: #dbeafe; }
+
+#fullscreen-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =========================================
+   MOBILE CONTROLS
+========================================= */
+.mobile-controls {
+    display: none;
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.mobile-controls button {
+    width: 48%;
+    padding: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #0f172a;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.mobile-info { display: none; }
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media(max-width:768px){
+    .controls { display: none; }
+    .mobile-controls { display: flex; }
+    .mobile-info { display: block; }
+    .pc-controls-info { display: none; }
+    #story-screen h1 { font-size: 2.5rem; }
+    #start-screen h2 { font-size: 2.5rem; }
+    #score-board, #highscore-board { font-size: 20px; }
+}
